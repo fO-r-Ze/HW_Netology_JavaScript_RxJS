@@ -3,7 +3,7 @@ import { interval, of } from 'rxjs';
 import { switchMap, catchError, map } from 'rxjs/operators';
 import { ajax } from 'rxjs/ajax';
 
-const API_URL = 'http://localhost:3000/messages/unread'; // замените на URL с Render
+const API_URL = 'https://hw-netology-javascript-rxjs.onrender.com/messages/unread';
 
 const tbody = document.getElementById('messages-body');
 
