@@ -7,9 +7,10 @@ const PORT = process.env.PORT || 3000;
 
 // Разрешаем запросы с клиента (GitHub Pages, localhost)
 const allowedOrigins = [
-  process.env.FRONTEND_URL,          // https://<username>.github.io/<repo>
+  process.env.FRONTEND_URL,
   'http://localhost:8080',
   'http://localhost:3000',
+  'https://fO-r-Ze.github.io/HW_Netology_JavaScript_RxJS'
 ].filter(Boolean);
 
 app.use(cors({
