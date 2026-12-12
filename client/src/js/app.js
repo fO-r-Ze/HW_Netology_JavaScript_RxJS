@@ -1,6 +1,6 @@
 import '../css/style.css';
-import { interval, of } from 'rxjs';
-import { switchMap, catchError, map } from 'rxjs/operators';
+import { timer, of } from 'rxjs';
+import { exhaustMap, catchError, map } from 'rxjs/operators';
 import { ajax } from 'rxjs/ajax';
 
 const API_URL = 'https://hw-netology-javascript-rxjs.onrender.com/messages/unread';
@@ -190,9 +190,12 @@ function addMessages(messages) {
 
 // ---------- Основной поток опроса ----------
 
-interval(5000)
+// timer(0, 5000) — первый запрос сразу (0 мс), далее каждые 5000 мс
+timer(0, 5000)
   .pipe(
-    switchMap(() =>
+    // exhaustMap игнорирует новые тики таймера, пока не завершится текущий запрос.
+    // Это защищает от обрыва долгих запросов (например, при "холодном старте" Render).
+    exhaustMap(() =>
       ajax.getJSON(API_URL).pipe(
         map((response) => response.messages || []),
         catchError(() => of([])) // ошибка сервера = нет новых сообщений
